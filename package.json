@@ -87,7 +87,7 @@
   "dependencies": {
     "@apollo/client": "^4.3.8",
     "@capacitor/android": "^8.6.3",
-    "@capacitor/cli": "^8.6.2",
+    "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.2",
     "@supabase/ssr": "^0.12.7",
