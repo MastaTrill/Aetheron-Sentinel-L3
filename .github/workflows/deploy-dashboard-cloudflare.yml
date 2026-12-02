@@ -42,16 +42,6 @@ jobs:
         run: npm --prefix dashboard run lint
       - name: Build dashboard
         run: npm --prefix dashboard run build
-      # Reproduces the root-overrides + wrangler@3.90.0 install the deploy
-      # job performs, without publishing anything. Catches the zod 4 /
-      # miniflare z.ostring crash before a production deploy is attempted.
-      - name: Confirm Wrangler CLI starts under root npm overrides
-        run: |
-          mkdir -p "$RUNNER_TEMP/wrangler-tool"
-          cd "$RUNNER_TEMP/wrangler-tool"
-          node -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync(process.env.GITHUB_WORKSPACE+"/package.json","utf8")); fs.writeFileSync("package.json", JSON.stringify({private:true,overrides:p.overrides||{}},null,2));'
-          npm i wrangler@3.90.0
-          npx --no-install wrangler --version
 
   deploy:
     name: Deploy dashboard to Cloudflare Pages
@@ -102,21 +92,23 @@ jobs:
         if: steps.secrets.outputs.skip != 'true'
         run: cp -R dashboard/functions dashboard/dist/functions
 
+      # Wrangler runs via npx from a clean directory on purpose: running it
+      # from the repo tree makes its bundled miniflare resolve the repo's
+      # zod v4, which crashes it (z.ostring is not a function).
+      # Pinned to wrangler 4.170.0, verified working on Node 24.
       - name: Ensure Pages project exists
         if: steps.secrets.outputs.skip != 'true'
-        uses: cloudflare/wrangler-action@v3
         continue-on-error: true
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "3.90.0"
-          command: pages project create aetheron-sentinel-dashboard --production-branch=main
+        working-directory: /tmp
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.170.0 pages project create aetheron-sentinel-dashboard --production-branch=main
 
       - name: Deploy dashboard to Cloudflare Pages
         if: steps.secrets.outputs.skip != 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "3.90.0"
-          command: pages deploy dashboard/dist --project-name=aetheron-sentinel-dashboard --branch=main --commit-dirty=true
+        working-directory: /tmp
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.170.0 pages deploy ${{ github.workspace }}/dashboard/dist --project-name=aetheron-sentinel-dashboard --branch=main --commit-dirty=true
