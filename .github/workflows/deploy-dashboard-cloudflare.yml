@@ -95,6 +95,7 @@ jobs:
       # Wrangler runs via npx from a clean directory on purpose: running it
       # from the repo tree makes its bundled miniflare resolve the repo's
       # zod v4, which crashes it (z.ostring is not a function).
+      # Pinned to wrangler 4.170.0, verified working on Node 24.
       - name: Ensure Pages project exists
         if: steps.secrets.outputs.skip != 'true'
         continue-on-error: true
