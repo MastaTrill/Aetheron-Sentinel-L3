@@ -171,7 +171,13 @@
     },
     "zod": "^4.6.6",
     "minimatch": "^11.0.1",
-    "tar": "^8.0.0"
+    "tar": "^8.0.0",
+    "wrangler": {
+      "zod": "3.23.8"
+    },
+    "miniflare": {
+      "zod": "3.23.8"
+    }
   },
   "type": "module"
 }

@@ -42,6 +42,16 @@ jobs:
         run: npm --prefix dashboard run lint
       - name: Build dashboard
         run: npm --prefix dashboard run build
+      # Reproduces the root-overrides + wrangler@3.90.0 install the deploy
+      # job performs, without publishing anything. Catches the zod 4 /
+      # miniflare z.ostring crash before a production deploy is attempted.
+      - name: Confirm Wrangler CLI starts under root npm overrides
+        run: |
+          mkdir -p "$RUNNER_TEMP/wrangler-tool"
+          cd "$RUNNER_TEMP/wrangler-tool"
+          node -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync(process.env.GITHUB_WORKSPACE+"/package.json","utf8")); fs.writeFileSync("package.json", JSON.stringify({private:true,overrides:p.overrides||{}},null,2));'
+          npm i wrangler@3.90.0
+          npx --no-install wrangler --version
 
   deploy:
     name: Deploy dashboard to Cloudflare Pages
@@ -99,6 +109,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "3.90.0"
           command: pages project create aetheron-sentinel-dashboard --production-branch=main
 
       - name: Deploy dashboard to Cloudflare Pages
@@ -107,4 +118,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "3.90.0"
           command: pages deploy dashboard/dist --project-name=aetheron-sentinel-dashboard --branch=main --commit-dirty=true
