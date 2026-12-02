@@ -3,7 +3,7 @@
     "rev": "f3dae6e6ee381f25eb6a246f7da9b85c91a68219"
   },
   "lib/openzeppelin-contracts": {
-    "rev": "efaa6f78ab1dde05416246e801c0baaf4f900d49"
+    "rev": "49b5ab9509722e9f60e2ca27d36db73c104b431d"
   },
   "lib/solidity-examples": {
     "rev": "cdc93994911829b1348f6ac18000000a43432ef1"
