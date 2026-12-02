@@ -21,3 +21,8 @@ Sentinel security contracts and release evidence live here. AETH token, presale,
 
 ## Current CI finding
 The inspected HEAD reports a failing Vercel status linking to `https://vercel.com/knowledge/why-is-my-account-deployment-blocked`. This alone does not identify an application defect.
+
+## Update 2026-12-02 (status of items above; all release gates remain closed)
+- **Vercel/CI finding:** the Vercel deploy was failing for an account billing/suspension reason, not an application defect (Dashboard run 46919100503 on `a818946`: "Your account has been suspended. To reactivate your subscription, add a valid payment method."). PR #1092 (`a85552a`) replaced the Vercel deploy job with `.github/workflows/deploy-dashboard-cloudflare.yml` (Cloudflare Pages). That workflow skips the deploy without failing when the Cloudflare secrets are absent. Whether those secrets are set and a Cloudflare deploy has run on `main` has not been verified here.
+- **Dependency advisories:** the dashboard npm lockfile advisories (cross-spawn, zod, ws, minimatch) were addressed by #1089, #1090 and #1091, and the OpenZeppelin submodule bump #1054 is merged. A local `npm audit --audit-level=moderate` (including dev dependencies) on the root package at `a85552a` reported 0 vulnerabilities on 2026-12-02. The "Express 5 / major-version PRs" item above is unchanged and still pending.
+- **Unchanged:** the replacement token is still recorded as not deployed in `docs/RELEASE_EXECUTION.md`; Base Sepolia rehearsal and independent Base Mainnet RPC verification are still unchecked here; `purchaseAuthorized` and `liquidityAuthorized` are not changed by this note, and no authorization is implied.
