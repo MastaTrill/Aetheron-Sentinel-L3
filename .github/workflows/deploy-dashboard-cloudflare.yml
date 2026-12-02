@@ -88,10 +88,9 @@ jobs:
           VITE_UNISWAP_API_KEY: ${{ secrets.VITE_UNISWAP_API_KEY }}
         run: npm --prefix dashboard run build
 
-      - name: Stage Pages Functions (API proxy)
-        if: steps.secrets.outputs.skip != 'true'
-        run: cp -R dashboard/functions dashboard/dist/functions
-
+      # The /api/sentinel/* proxy ships as dashboard/public/_worker.js,
+      # which Vite copies to dist/_worker.js (Pages advanced mode); the
+      # worker runs ahead of asset serving and proxies API calls.
       # Wrangler runs via npx from a clean directory on purpose: running it
       # from the repo tree makes its bundled miniflare resolve the repo's
       # zod v4, which crashes it (z.ostring is not a function).
