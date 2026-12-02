@@ -1,3 +1,4 @@
+# Dashboard CI/CD — validate on PRs; deploy to Cloudflare Pages on push to main.
 name: Dashboard
 
 on:
