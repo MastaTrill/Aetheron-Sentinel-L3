@@ -41,7 +41,7 @@
     "semver": "^7.7.4",
     "postcss": "$postcss",
     "vite": "^8.3.8",
-    "picomatch": "^4.0.8",
+    "picomatch": "^4.0.7",
     "ws": "^8.23.0"
   }
 }
