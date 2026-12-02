@@ -1,3 +1,4 @@
+# Dashboard CI/CD — validate on PRs; deploy to Cloudflare Pages on push to main.
 name: Dashboard
 
 on:
@@ -5,12 +6,12 @@ on:
     branches: [main]
     paths:
       - 'dashboard/**'
-      - '.github/workflows/deploy-dashboard-vercel.yml'
+      - '.github/workflows/deploy-dashboard-cloudflare.yml'
   push:
     branches: [main]
     paths:
       - 'dashboard/**'
-      - '.github/workflows/deploy-dashboard-vercel.yml'
+      - '.github/workflows/deploy-dashboard-cloudflare.yml'
   workflow_dispatch:
 
 permissions:
@@ -43,7 +44,7 @@ jobs:
         run: npm --prefix dashboard run build
 
   deploy:
-    name: Deploy dashboard to Vercel
+    name: Deploy dashboard to Cloudflare Pages
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -51,12 +52,11 @@ jobs:
       - name: Check required secrets
         id: secrets
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo "Missing Vercel secrets; skipping deploy without failing the workflow."
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Missing Cloudflare secrets; skipping deploy without failing the workflow."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -73,33 +73,38 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '24'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
 
-      - name: Confirm canonical dashboard root
+      - name: Install dashboard dependencies
         if: steps.secrets.outputs.skip != 'true'
-        shell: bash
-        run: test -f dashboard/package.json
-
-      - name: Install Vercel CLI
-        if: steps.secrets.outputs.skip != 'true'
-        run: npm install --global vercel@latest
-
-      - name: Pull Vercel environment
-        if: steps.secrets.outputs.skip != 'true'
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --cwd=./dashboard
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npm --prefix dashboard ci
 
       - name: Build dashboard
         if: steps.secrets.outputs.skip != 'true'
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }} --cwd=./dashboard
         env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_UNISWAP_API_KEY: ${{ secrets.VITE_UNISWAP_API_KEY }}
+        run: npm --prefix dashboard run build
 
-      - name: Deploy dashboard
+      - name: Stage Pages Functions (API proxy)
         if: steps.secrets.outputs.skip != 'true'
-        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }} --cwd=./dashboard
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: cp -R dashboard/functions dashboard/dist/functions
+
+      - name: Ensure Pages project exists
+        if: steps.secrets.outputs.skip != 'true'
+        uses: cloudflare/wrangler-action@v3
+        continue-on-error: true
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create aetheron-sentinel-dashboard --production-branch=main
+
+      - name: Deploy dashboard to Cloudflare Pages
+        if: steps.secrets.outputs.skip != 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dashboard/dist --project-name=aetheron-sentinel-dashboard --branch=main --commit-dirty=true
