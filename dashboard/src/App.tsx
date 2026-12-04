@@ -1448,16 +1448,36 @@ function App() {
             {logsError && <p style={{ color: 'red', marginTop: '10px' }}>Error: {logsError}</p>}
             {gatewayLogs.length > 0 ? (
               <ul className="logs-list" style={{ marginTop: '15px', textAlign: 'left', background: '#02060d', padding: '10px', borderRadius: '6px', listStyleType: 'none', border: '1px solid #102a45', maxHeight: '180px', overflowY: 'auto' }}>
-                {gatewayLogs.map((log, index) => (
-                  <li key={index} style={{ marginBottom: '8px', borderBottom: '1px solid #102a45', paddingBottom: '8px', fontSize: '0.8rem' }}>
-                    <strong>[{new Date(log.timestamp).toLocaleTimeString()}]</strong> Threat Score:{' '}
-                    <span style={{ color: log.score >= 0.75 ? '#ff4a4a' : '#4aff4a' }}>
-                      {log.score.toFixed(2)}
-                    </span>
-                    <br />
-                    <em style={{ color: '#aaa' }}>Reasons:</em> {log.reasons.join(', ') || 'None'}
-                  </li>
-                ))}
+                {gatewayLogs.map((log, index) => {
+                  const ts = log.timestamp ? new Date(log.timestamp) : null;
+                  const timeLabel = ts && !Number.isNaN(ts.getTime()) ? ts.toLocaleTimeString() : '--:--:--';
+                  const score = typeof log.score === 'number' ? log.score
+                    : typeof log.data?.threat_score === 'number' ? log.data.threat_score
+                    : null;
+                  const headline = log.event || log.status || log.endpoint || 'log entry';
+                  const reasons = Array.isArray(log.reasons) && log.reasons.length > 0 ? log.reasons.join(', ') : null;
+                  const detail = reasons
+                    || log.detail
+                    || log.error
+                    || (log.endpoint ? `${log.endpoint}${log.table_name ? ` \u00b7 ${log.table_name}` : ''}` : null)
+                    || log.path
+                    || 'No details recorded.';
+                  return (
+                    <li key={index} style={{ marginBottom: '8px', borderBottom: '1px solid #102a45', paddingBottom: '8px', fontSize: '0.8rem' }}>
+                      <strong>[{timeLabel}]</strong> {headline}
+                      {score !== null && (
+                        <>
+                          {' '}Threat Score:{' '}
+                          <span style={{ color: score >= 0.75 ? '#ff4a4a' : '#4aff4a' }}>
+                            {score.toFixed(2)}
+                          </span>
+                        </>
+                      )}
+                      <br />
+                      <em style={{ color: '#aaa' }}>{reasons ? 'Reasons:' : 'Detail:'}</em> {detail}
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p style={{ marginTop: '10px', color: '#666', fontSize: '0.85rem' }}>No gateway logs fetched yet.</p>
