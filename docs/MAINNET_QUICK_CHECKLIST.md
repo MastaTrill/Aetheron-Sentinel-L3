@@ -1,6 +1,8 @@
 # Mainnet Deployment — Quick Execution Checklist
 
-**Status:** READY FOR EXECUTION
+> **SUPERSEDED — DO NOT EXECUTE (status note 2026-12-02).** This is a historical May 2026 runbook for a different release model (Ethereum chainId 1). The active release model is the controlled Base Mainnet redeployment in `docs/RELEASE_EXECUTION.md`, which is **BLOCKED** until every gate there is evidenced. Nothing in this file authorizes a deployment, signing, trading or liquidity change.
+
+**Status (historical, as of 2026-05-15):** was marked ready for execution; no longer current
 **Validated:** 2026-05-15
 **RPC:** Alchemy mainnet (chainId 1, block ~25102960)
 **Preflight:** PASS
