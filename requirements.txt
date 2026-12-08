@@ -51,7 +51,7 @@ comm==0.2.3
 coverage==7.13.5
 cryptography==50.0.2
 crytic-compile==0.4.2
-ctranslate2==4.7.1
+ctranslate2==4.9.2
 cycler==0.12.1
 cyclonedx-python-lib==11.13.0
 cytoolz==1.2.0
