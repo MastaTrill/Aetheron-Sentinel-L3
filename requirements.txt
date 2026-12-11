@@ -17,7 +17,7 @@ asgiref==3.12.1
 asttokens==3.0.2
 async-lru==2.4.0
 attrs==26.1.0
-Authlib==1.9.5
+Authlib==1.9.11
 av==19.0.2
 azure-functions==1.26.0
 babel==2.19.0
