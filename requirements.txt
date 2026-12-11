@@ -207,7 +207,7 @@ paginate==0.5.7
 pandas==3.0.6
 pandocfilters==1.5.1
 parsimonious==0.10.0
-parso==0.8.7
+parso==0.8.8
 pathspec==1.1.1
 pillow==13.0.0
 pip-api==0.0.35
