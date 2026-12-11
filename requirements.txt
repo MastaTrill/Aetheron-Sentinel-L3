@@ -294,7 +294,7 @@ stevedore==5.9.1
 storage3==2.33.0
 StrEnum==0.4.15
 strictyaml==1.7.3
-supabase==2.33.0
+supabase==2.34.1
 supabase-auth==2.33.0
 supabase-functions==2.34.1
 sympy==1.14.0
@@ -339,7 +339,7 @@ websockets==16.1.1
 Werkzeug==3.1.9
 
 # Added for Integration phase
-supabase>=2.0.0
+supabase>=2.34.1
 google-genai>=0.1.0.15
 widgetsnbextension==4.0.16
 wrapt==2.5.2

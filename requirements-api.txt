@@ -7,4 +7,4 @@ python-dotenv==1.2.2
 slowapi==0.1.10
 prometheus-fastapi-instrumentator==8.1.0
 google-genai==3.3.0
-supabase==2.33.0
+supabase==2.34.1
