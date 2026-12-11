@@ -1,5 +1,5 @@
 # Dev/audit tools kept out of requirements.txt (safety requires filelock<4, which conflicts with filelock==4.3.0 there).
 # Install in its own venv: python3.12 -m venv .venv-tools && .venv-tools/bin/pip install -r requirements-dev-tools.txt
 safety==3.8.1
-safety-schemas==0.0.21
+safety-schemas==0.0.22
 filelock>=4.3.3,<5.0
