@@ -21,6 +21,9 @@ updates:
       - "javascript"
       - "security"
     open-pull-requests-limit: 10
+    ignore:
+      - dependency-name: "solc"
+        versions: [">=0.9.0"]
 
   # Python / pip (root requirements if any)
   - package-ecosystem: "pip"
