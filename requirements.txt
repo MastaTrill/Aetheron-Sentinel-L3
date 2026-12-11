@@ -37,7 +37,7 @@ CacheControl==0.15.0
 cachetools==8.0.0
 cbor2==5.9.0
 celery==5.7.0
-charset-normalizer==3.4.6
+charset-normalizer==3.5.3
 ckzg==2.1.8
 click==8.5.1
 click-didyoumean==0.3.1
