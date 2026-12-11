@@ -22,17 +22,6 @@ updates:
       - "security"
     open-pull-requests-limit: 10
 
-  # Remix dashboard
-  - package-ecosystem: "npm"
-    directory: "/apps/remix-dashboard"
-    schedule:
-      interval: "weekly"
-    labels:
-      - "dependencies"
-      - "javascript"
-      - "security"
-    open-pull-requests-limit: 10
-
   # Python / pip (root requirements if any)
   - package-ecosystem: "pip"
     directory: "/"
