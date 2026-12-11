@@ -33,17 +33,6 @@ updates:
       - "security"
     open-pull-requests-limit: 10
 
-  # Imports remix package
-  - package-ecosystem: "npm"
-    directory: "/imports/remix_-aetheron-sentinel-l3"
-    schedule:
-      interval: "weekly"
-    labels:
-      - "dependencies"
-      - "javascript"
-      - "security"
-    open-pull-requests-limit: 10
-
   # Python / pip (root requirements if any)
   - package-ecosystem: "pip"
     directory: "/"
