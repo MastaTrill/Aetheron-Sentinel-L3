@@ -53,7 +53,7 @@ cryptography==50.0.2
 crytic-compile==0.4.2
 ctranslate2==4.9.2
 cycler==0.12.1
-cyclonedx-python-lib==11.13.0
+cyclonedx-python-lib==11.14.0
 cytoolz==1.2.0
 databricks-sdk==0.169.0
 debugpy==1.8.22
