@@ -94,7 +94,7 @@ google-api-core==2.46.0
 google-api-python-client==2.204.0
 google-auth==2.62.2
 google-auth-httplib2==0.4.4
-google-auth-oauthlib==1.4.0
+google-auth-oauthlib==1.5.0
 google-genai==3.3.0
 google-generativeai==0.8.6
 googleapis-common-protos==1.76.0
