@@ -315,7 +315,7 @@ tqdm==4.70.1
 traitlets==5.14.3
 transformers==5.27.0
 twilio==9.10.4
-typer==0.24.1
+typer==0.29.3
 types-requests==2.33.0.20261030
 typing-inspection==0.4.5
 typing_extensions==4.16.0
