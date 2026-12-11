@@ -157,7 +157,7 @@ Mako==1.4.3
 Markdown==3.11.4
 markdown-it-py==4.0.0
 MarkupSafe==3.0.4
-marshmallow==4.2.3
+marshmallow==4.4.0
 matplotlib==3.11.2
 matplotlib-inline==0.2.2
 mdurl==0.1.2
