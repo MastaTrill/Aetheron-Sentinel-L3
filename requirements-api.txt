@@ -1,10 +1,10 @@
 # Minimal production/runtime dependency set for the Sentinel FastAPI gateway.
 # Keep workstation, research, ML, and contract-analysis packages in requirements.txt.
 fastapi==0.162.5
-uvicorn==0.54.0
+uvicorn==0.56.0
 structlog==26.1.0
 python-dotenv==1.2.2
 slowapi==0.1.10
 prometheus-fastapi-instrumentator==8.1.0
 google-genai==3.3.0
-supabase==2.33.0
+supabase==2.34.1
