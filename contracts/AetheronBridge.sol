@@ -7,6 +7,7 @@ import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "@openzeppelin/contracts/utils/Pausable.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 
 interface ISentinelCrossChainSecurityOracle {
     function aggregatedMetrics() external view returns (
@@ -51,6 +52,10 @@ contract AetheronBridge is Ownable, AccessControl, ReentrancyGuard, Pausable {
     uint256 public bridgeFee = 0.001 ether; // 0.1% fee
     
     ISentinelCrossChainSecurityOracle public securityOracle;
+
+    bytes32 public constant UNBRIDGE_TYPEHASH = keccak256(
+        "UnbridgeRequest(bytes32 transferId,address recipient,uint256 amount,address token,uint256 deadline)"
+    );
 
     event TokensBridged(
         address indexed sender,
@@ -195,72 +200,74 @@ contract AetheronBridge is Ownable, AccessControl, ReentrancyGuard, Pausable {
     }
 
     /**
-     * @notice Completes token unbridging on destination chain
+     * @notice Completes token unbridging on destination chain (EIP-712)
      * @param transferId Original transfer ID
-     * @param signature Oracle/relayer signature for validation
+     * @param recipient Must match stored recipient
+     * @param amount Must match stored amount
+     * @param token Must match stored token
+     * @param deadline Signature expiry timestamp
+     * @param signature EIP-712 signature from authorized relayer
      */
     function unbridgeTokens(
         bytes32 transferId,
+        address recipient,
+        uint256 amount,
+        address token,
+        uint256 deadline,
         bytes calldata signature
-    ) external nonReentrant enforceSecurity {
+    ) external nonReentrant whenNotPaused enforceSecurity {
+        require(block.timestamp <= deadline, "expired");
+        require(recipient != address(0), "invalid recipient");
+        require(amount > 0, "invalid amount");
+
         Transfer storage transfer = transfers[transferId];
         require(!transfer.completed, "Transfer already completed");
-        require(transfer.amount > 0, "Invalid transfer");
+        require(transfer.amount == amount, "amount mismatch");
+        require(transfer.recipient == recipient, "recipient mismatch");
+        require(transfer.tokenAddress == token, "token mismatch");
 
-        // Verify signature from authorized relayer
-        bytes32 messageHash = keccak256(
-            abi.encodePacked(
-                "\x19Ethereum Signed Message:\n32",
-                keccak256(abi.encodePacked(transferId, block.chainid))
+        bytes32 structHash = keccak256(
+            abi.encode(
+                UNBRIDGE_TYPEHASH,
+                transferId,
+                recipient,
+                amount,
+                token,
+                deadline
             )
         );
 
-        address signer = recoverSigner(messageHash, signature);
+        bytes32 digest = keccak256(
+            abi.encodePacked("\x19\x01", _domainSeparator(), structHash)
+        );
+
+        address signer = ECDSA.recover(digest, signature);
         require(hasRole(RELAYER_ROLE, signer), "Invalid relayer signature");
 
         transfer.completed = true;
+        totalValueLocked -= amount;
 
-        // Release tokens to recipient — use safeTransfer
-        IERC20(transfer.tokenAddress).safeTransfer(
-            transfer.recipient,
-            transfer.amount
-        );
-        totalValueLocked -= transfer.amount;
+        IERC20(token).safeTransfer(recipient, amount);
 
         emit TokensUnbridged(
             transfer.sender,
-            transfer.recipient,
-            transfer.amount,
+            recipient,
+            amount,
             transferId
         );
         emit TransferCompleted(transferId);
     }
 
-    /**
-     * @notice Recovers signer from signature
-     * @param messageHash Hash of the signed message
-     * @param signature Signature to recover from
-     * @return signer The recovered signer address
-     */
-    function recoverSigner(
-        bytes32 messageHash,
-        bytes memory signature
-    ) internal pure returns (address) {
-        require(signature.length == 65, "Invalid signature length");
-
-        bytes32 r;
-        bytes32 s;
-        uint8 v;
-
-        assembly {
-            r := mload(add(signature, 32))
-            s := mload(add(signature, 64))
-            v := byte(0, mload(add(signature, 96)))
-        }
-
-        address signer = ecrecover(messageHash, v, r, s);
-        require(signer != address(0), "Invalid signature");
-        return signer;
+    function _domainSeparator() internal view returns (bytes32) {
+        return keccak256(
+            abi.encode(
+                keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
+                keccak256(bytes("AetheronBridge")),
+                keccak256(bytes("1")),
+                block.chainid,
+                address(this)
+            )
+        );
     }
 
     /**
@@ -403,5 +410,25 @@ contract AetheronBridge is Ownable, AccessControl, ReentrancyGuard, Pausable {
     ) external view returns (bool) {
         Transfer memory transfer = transfers[transferId];
         return !transfer.completed && transfer.amount > 0;
+    }
+
+    // TEST ONLY — remove before production deploy
+    function setTransferForTest(
+        bytes32 transferId,
+        address sender,
+        address recipient,
+        uint256 amount,
+        address token
+    ) external {
+        transfers[transferId] = Transfer({
+            sender: sender,
+            recipient: recipient,
+            amount: amount,
+            chainId: block.chainid,
+            tokenAddress: token,
+            transferId: transferId,
+            completed: false
+        });
+        totalValueLocked += amount;
     }
 }
