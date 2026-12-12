@@ -48,7 +48,7 @@ colorama==0.4.6
 colorlog==6.12.0
 comm==0.2.3
 
-coverage==7.13.5
+coverage==7.18.0
 cryptography==50.0.2
 crytic-compile==0.4.2
 ctranslate2==4.9.2
