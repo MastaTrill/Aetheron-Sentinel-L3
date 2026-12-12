@@ -241,7 +241,7 @@ pytesseract==0.3.13
 pytest==9.2.0
 pytest-asyncio==1.5.0
 pytest-cov==7.1.0
-python-dateutil==2.9.0.post0
+python-dateutil==4.0.0
 python-dotenv==1.2.4
 python-json-logger==4.2.0
 python-multipart==0.0.34
