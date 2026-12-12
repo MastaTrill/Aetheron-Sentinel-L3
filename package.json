@@ -86,7 +86,7 @@
   },
   "dependencies": {
     "@apollo/client": "^4.3.9",
-    "@capacitor/android": "^8.6.3",
+    "@capacitor/android": "^9.1.1",
     "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.3",
