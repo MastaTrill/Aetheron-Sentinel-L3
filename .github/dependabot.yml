@@ -35,6 +35,13 @@ updates:
       - "python"
       - "security"
     open-pull-requests-limit: 10
+    ignore:
+      # huey/pyarrow are unused (not imported anywhere); their pins were
+      # removed from root requirements.txt. Ignore all versions so
+      # Dependabot does not re-propose them. Re-add a pin and remove
+      # its ignore rule if it is ever needed.
+      - dependency-name: "huey"
+      - dependency-name: "pyarrow"
 
   # Foundry / git submodules
   - package-ecosystem: "gitsubmodule"
