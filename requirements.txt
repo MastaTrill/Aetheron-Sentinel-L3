@@ -118,7 +118,7 @@ huggingface_hub==2.6.0
 hyperframe==6.1.0
 idna==3.21
 importlib_metadata==10.2.0
-iniconfig==2.3.0
+iniconfig==2.3.1
 ipykernel==7.4.0
 ipython==9.19.1
 ipython_pygments_lexers==1.2.0
