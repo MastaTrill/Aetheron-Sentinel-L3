@@ -304,7 +304,7 @@ tinycss2==1.5.1
 tokenizers==0.23.3
 tomli==2.5.0
 tomli_w==1.2.0
-tomlkit==0.14.0
+tomlkit==0.15.3
 toolz==1.2.0
 torch==2.15.0+cpu
 torchvision==0.28.0+cpu
