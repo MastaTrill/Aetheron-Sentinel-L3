@@ -196,7 +196,7 @@ opentelemetry-instrumentation-asgi==0.67b1
 opentelemetry-instrumentation-fastapi==0.67b1
 opentelemetry-proto==1.46.1
 opentelemetry-sdk==1.46.1
-opentelemetry-semantic-conventions==0.66b1
+opentelemetry-semantic-conventions==0.67b1
 opentelemetry-util-http==0.67b1
 openwakeword==0.6.0; python_version < "3.12" or sys_platform != "linux"  # needs tflite-runtime, no Linux wheels for py>=3.12
 optuna==5.1.0
