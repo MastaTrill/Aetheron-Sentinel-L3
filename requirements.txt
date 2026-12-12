@@ -252,7 +252,7 @@ pywinpty==3.1.2; sys_platform == "win32"
 PyYAML==6.0.4
 pyyaml_env_tag==1.1
 pyzmq==27.3.0
-realtime==2.33.0
+realtime==2.34.1
 redis==7.4.0
 referencing==0.37.0
 regex==2026.12.6
