@@ -255,7 +255,7 @@ pyzmq==27.3.0
 realtime==2.33.0
 redis==7.4.0
 referencing==0.37.0
-regex==2026.12.6
+regex==2026.12.8
 requests==2.34.2
 requests-oauthlib==2.0.0
 rfc3339-validator==0.1.4
