@@ -19,3 +19,4 @@ from .simulation import AdversarialSimulator, SimulationMetrics, TournamentKPI
 from .staging import StagingWindowReport, StagingWindowRunner
 from .state import InMemoryStateBackend, RedisStateBackend, StateBackend
 from .telemetry import AuditEvent, AuditSink, InMemoryAuditSink
+from .unum_attestation import UnumAttestationAdapter
