@@ -92,7 +92,7 @@ GitPython==3.2.1
 google-ai-generativelanguage==0.12.1
 google-api-core==2.46.0
 google-api-python-client==2.204.0
-google-auth==2.62.2
+google-auth==2.63.4
 google-auth-httplib2==0.4.4
 google-auth-oauthlib==1.5.0
 google-genai==3.8.0
