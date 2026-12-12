@@ -95,7 +95,7 @@ google-api-python-client==2.204.0
 google-auth==2.62.2
 google-auth-httplib2==0.4.4
 google-auth-oauthlib==1.5.0
-google-genai==3.3.0
+google-genai==3.8.0
 google-generativeai==0.8.6
 googleapis-common-protos==1.76.0
 graphene==3.4.3
@@ -338,7 +338,7 @@ Werkzeug==3.1.9
 
 # Added for Integration phase
 supabase>=2.34.1
-google-genai>=0.1.0.15
+google-genai>=3.8.0
 widgetsnbextension==4.0.16
 wrapt==2.5.2
 yarl==1.25.1
