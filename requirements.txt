@@ -154,7 +154,7 @@ lightgbm==4.7.0
 limits==5.8.0
 Mako==1.4.3
 Markdown==3.11.4
-markdown-it-py==4.0.0
+markdown-it-py==4.3.0
 MarkupSafe==3.0.4
 marshmallow==4.4.0
 matplotlib==3.11.2
