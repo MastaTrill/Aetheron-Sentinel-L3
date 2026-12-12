@@ -74,7 +74,7 @@ eth-typing==6.0.0
 eth-utils==6.0.0
 eth_abi==6.0.0
 executing==2.3.0
-fastapi==0.162.5
+fastapi==0.166.0
 faster-whisper==1.2.1
 fastjsonschema==2.22.3
 filelock==4.3.3
