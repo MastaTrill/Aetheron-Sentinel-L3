@@ -307,7 +307,7 @@ tomli_w==1.2.0
 tomlkit==0.15.3
 toolz==1.2.0
 torch==2.15.0+cpu
-torchvision==0.28.0+cpu
+torchvision==0.29.2+cpu
 tornado==6.6.2
 tqdm==4.70.1
 traitlets==5.16.1
