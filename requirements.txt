@@ -293,7 +293,7 @@ storage3==2.34.1
 StrEnum==0.5.0
 strictyaml==1.7.3
 supabase==2.34.1
-supabase-auth==2.33.0
+supabase-auth==2.34.1
 supabase-functions==2.34.1
 sympy==1.14.0
 tabulate==0.10.0
