@@ -298,7 +298,7 @@ supabase-functions==2.34.1
 sympy==1.14.0
 tabulate==0.10.0
 tenacity==9.2.1
-terminado==0.18.1
+terminado==0.19.0
 threadpoolctl==3.8.0
 tinycss2==1.5.1
 tokenizers==0.23.3
