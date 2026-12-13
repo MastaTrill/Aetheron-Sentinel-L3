@@ -24,6 +24,10 @@ updates:
     ignore:
       - dependency-name: "solc"
         versions: [">=0.9.0"]
+      # hono is unused (zero import sites); removed from root
+      # package.json. Ignore all versions so Dependabot does
+      # not re-propose it.
+      - dependency-name: "hono"
 
   # Python / pip (root requirements if any)
   - package-ecosystem: "pip"
