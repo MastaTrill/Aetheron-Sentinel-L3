@@ -15,7 +15,7 @@ argon2-cffi-bindings==25.1.0
 arrow==1.4.0
 asgiref==3.13.0
 asttokens==3.0.2
-async-lru==2.4.0
+async-lru==2.5.0
 attrs==26.1.0
 Authlib==1.9.11
 av==19.0.2
