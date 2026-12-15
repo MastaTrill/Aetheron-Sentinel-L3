@@ -311,7 +311,7 @@ torchvision==0.29.2+cpu
 tornado==6.6.2
 tqdm==4.70.1
 traitlets==5.16.1
-transformers==5.27.0
+transformers==5.27.1
 twilio==9.14.0
 typer==0.29.3
 types-requests==2.33.0.20261030
