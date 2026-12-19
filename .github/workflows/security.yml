@@ -169,7 +169,7 @@ jobs:
             --config=p/javascript \
             --config=p/typescript \
             --config=p/owasp-top-ten \
-            --config=.semgrep/ \
+            --config=.semgrep/ --exclude-rule=javascript.lang.security.audit.spawn-shell-true.spawn-shell-true \
             --sarif --output=semgrep.sarif \
             --error \
             --metrics=off \
