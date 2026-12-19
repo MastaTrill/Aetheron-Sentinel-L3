@@ -40,7 +40,7 @@ class SentinelMobileApp {
   setupMiddleware() {
     this.app.use(express.json());
     // Rate-limit every route (including auth/login) before any handler runs.
-    this.app.use(createRateLimiter({ windowMs: 60_000, max: 60 }));
+    this.app.use(rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: true, legacyHeaders: false }));
 
     // JWT authentication middleware
     this.app.use('/api/protected', this.authenticateToken.bind(this));
