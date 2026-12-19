@@ -2,18 +2,24 @@
 
 Issue: [#203](https://github.com/MastaTrill/Aetheron-Sentinel-L3/issues/203)  
 Inventory date: 2026-12-19  
-Inspected commit: `f434c74a7e6d9d3b84aaa683dac3c7010e33c6da` (`main`)  
+Inspected commit: `9bcde8d84283ee9e86ab87e3dcf1a0008760e8b2` (`main`)  
 Scope: offline tree, blob, workflow, script, and documentation comparison. This document records findings and a retirement sequence for human approval. It does not delete, move, or rewrite any existing release file.
 
-No earlier `#203` inventory document exists under `docs/`. Related notes already present on `main` are `docs/OPERATIONAL_ACTIONS_REQUIRED.md` and the retirement marker inside directory `sentinel-l3-v1.0`.
+This is a refresh of the `#203` inventory added by [#1354](https://github.com/MastaTrill/Aetheron-Sentinel-L3/pull/1354). Related notes already present on `main` are `docs/OPERATIONAL_ACTIONS_REQUIRED.md` and the retirement marker inside directory `sentinel-l3-v1.0`.
 
-Path spelling in this inventory: the retired directory is named `sentinel-l3-v1.0`. Nested files are written as that directory name plus the relative file, because `scripts/validate-canonical-release-scope.mjs` rejects new `docs/` files that contain the retired directory prefix followed by a slash, except for the existing allowlisted records.
+Path spelling in this inventory: the retired directory is named `sentinel-l3-v1.0`. Nested files are written as that directory name plus the relative file, because `scripts/validate-canonical-release-scope.mjs` rejects `docs/` files that contain the retired directory prefix followed by a slash, except for the existing allowlisted records.
+
+## Verdict
+
+The nested sources are already gone. Current `main` does not compile, deploy, or serve the production site from directory `sentinel-l3-v1.0`.
+
+Physical deletion of the remaining stub is **not safe yet**. CI and readiness gates still require the retirement marker, and three `legacy_scripts/` files still import nested contracts that no longer exist. After those gates and imports are retargeted or archived, a follow-up deletion PR can remove the stub.
 
 ## Canonical vs duplicate paths
 
 | Role                             | Path                                                                                                                                                                    |               Current tracked files |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------: |
-| Canonical Sentinel release tree  | repository root (`contracts/`, `scripts/`, `script/`, `abis/`, `config/release-core.json`, `docs/RELEASE_CORE.md`, `docs/DEPLOYMENT_ADDRESSES.md`, `PROJECT_STATUS.md`) | 1,168 files in the whole repository |
+| Canonical Sentinel release tree  | repository root (`contracts/`, `scripts/`, `script/`, `abis/`, `config/release-core.json`, `docs/RELEASE_CORE.md`, `docs/DEPLOYMENT_ADDRESSES.md`, `PROJECT_STATUS.md`) | 1,170 files in the whole repository |
 | Duplicate / retired release tree | directory `sentinel-l3-v1.0`                                                                                                                                            |                                   1 |
 
 Canonical production scope remains the root guardrails profile: `SentinelInterceptor`, `CircuitBreaker`, and `RateLimiter`, as recorded in `docs/RELEASE_CORE.md` and `config/release-core.json`. Historical Ethereum Sepolia addresses remain in `docs/DEPLOYMENT_ADDRESSES.md`.
@@ -24,23 +30,35 @@ Other similarly named trees are separate surfaces, not the `#203` duplicate rele
 - `dashboard/`, `apps/remix-dashboard/`, `imports/remix_-aetheron-sentinel-l3/`, `Sentinel Gateway/` — UI copies
 - `sentinel-solana/` — Solana program tree
 
-## Current state of directory `sentinel-l3-v1.0`
+Unrelated string matches that are not nested-tree references: deploy tag `sentinel-l3-v1` in `DEPLOYMENT_ACTIVATION_CHECKLIST.md`, and model id `sentinel-l3-v1` in `scripts/aetherx-integration.js`.
 
-`main` currently tracks one file in the duplicate tree:
+## Current contents of directory `sentinel-l3-v1.0`
 
-- `README_DEPRECATED.md` inside directory `sentinel-l3-v1.0` (blob `43c6c469eb793941b81ec65360ff02cd0cc6fecd`)
+`git ls-tree -r HEAD -- sentinel-l3-v1.0` and a filesystem listing both show one remaining entry:
 
-That file is unique to the nested path. The repository root has no `README_DEPRECATED.md`.
+| Nested relative path   | Blob                                       | Role                                    |
+| ---------------------- | ------------------------------------------ | --------------------------------------- |
+| `README_DEPRECATED.md` | `43c6c469eb793941b81ec65360ff02cd0cc6fecd` | Retirement marker restored at `633869f` |
+
+That file is unique to the nested path. The repository root has no `README_DEPRECATED.md`. The marker text is:
+
+- Status: RETIRED
+- archive-only, permanently non-canonical
+- active contracts, tooling, deployment logic, and interfaces live at the repository root
+
+No nested `contracts/`, `scripts/`, `abis/`, `artifacts/`, `src/`, `site/`, `docs/`, package, or lockfile remains on current `main`.
 
 History of the nested tree:
 
-| Commit                 | Date       | Nested tracked files | Notes                                                                              |
-| ---------------------- | ---------- | -------------------: | ---------------------------------------------------------------------------------- |
-| `5e7df40`              | 2026-07    |                  284 | Nested tree marked deprecated                                                      |
-| `397f304` (`dc49500^`) | 2026-08-12 |                  284 | Last full nested snapshot on `main`                                                |
-| `dc49500`              | 2026-08-19 |                    1 | Nested sources, scripts, ABIs, artifacts, and package files removed; stub retained |
-| `633869f`              | 2026-08-29 |                    1 | Current retirement-marker text restored                                            |
-| `f434c74` (`main`)     | 2026-12-17 |                    1 | Current HEAD                                                                       |
+| Commit                 | Date       | Nested tracked files | Notes                                                                       |
+| ---------------------- | ---------- | -------------------: | --------------------------------------------------------------------------- |
+| `5e7df40`              | 2026-07-25 |                  284 | Nested tree marked deprecated                                               |
+| `397f304` (`dc49500^`) | 2026-08-13 |                  284 | Last full nested snapshot before the first cleanup                          |
+| `dc49500`              | 2026-08-19 |                    2 | Nested sources removed; `DEPRECATED.md` and `README_DEPRECATED.md` retained |
+| `ace25a6`              | 2026-08-26 |                  284 | Nested tree restored                                                        |
+| `c7c9c31`              | 2026-08-29 |                    0 | Nested directory fully removed                                              |
+| `633869f`              | 2026-08-29 |                    1 | Current retirement-marker text restored                                     |
+| `9bcde8d` (`main`)     | 2026-12-19 |                    1 | Current HEAD                                                                |
 
 The 2026-07-31 issue comment that listed live `package.json` prefix scripts is stale relative to current `main`. Root `codegen` and `build` now fail closed with `#203` retirement errors (`package.json` lines 61–62). Nested contract and script sources are already absent from the working tree.
 
@@ -67,6 +85,8 @@ Comparison method: git blob identity of every path under directory `sentinel-l3-
 | `docs/`                  |     5 |         0 |        5 |      0 |
 | `site/`                  |     5 |         1 |        4 |      0 |
 | top-level config / notes |    10 |         1 |        6 |      3 |
+
+The top-level group includes `configs/bridge-guardrails.json`, which was identical to the root file.
 
 ### Identical nested files at the last full snapshot
 
@@ -123,13 +143,47 @@ Unique nested source and package files, with current root counterparts:
 
 `scripts/test_supabase_sync.py` is a live-network smoke script that reads `SUPABASE_SECRET_KEY` and calls a Supabase REST URL. It is absent from current `main` and is not required by root CI.
 
-`contracts/chainlink/AutomationCompatibleInterface.sol` is a vendored Chainlink interface. Current Foundry config remaps Chainlink through `lib/chainlink-brownie-contracts/`. Root `contracts/` contains no `AutomationCompatibleInterface` import.
+`contracts/chainlink/AutomationCompatibleInterface.sol` is a vendored Chainlink interface. Current Foundry config remaps Chainlink through `lib/chainlink-brownie-contracts/`. Root `contracts/` contains no `AutomationCompatibleInterface` import. `docs/DEPLOYMENT_ADDRESSES.md` still lists that interface as a historical local copy; that row is not a nested-path reference.
 
 Every unique nested file remains recoverable from git history at `397f304`. Current `main` does not need those nested copies to compile the canonical root tree.
 
-## References to directory `sentinel-l3-v1.0` on current `main`
+## Every remaining reference on current `main`
 
 Search command: `git grep -n 'sentinel-l3-v1.0' HEAD`.
+
+No current `.github/workflows/*.yml` file contains the string `sentinel-l3-v1.0`. No `site/`, `dashboard/`, `test/`, `script/`, `config/`, `src/`, or `package-lock.json` file contains it.
+
+### Complete match list
+
+| File                                                                    | Line | Match role                                           | Blocks stub deletion today? |
+| ----------------------------------------------------------------------- | ---: | ---------------------------------------------------- | --------------------------- |
+| `.gitignore`                                                            |   47 | ignore nested `artifacts/`                           | no                          |
+| `.gitignore`                                                            |   94 | ignore nested `artifacts/`                           | no                          |
+| `.gitignore`                                                            |   95 | ignore nested `cache/`                               | no                          |
+| `.gitignore`                                                            |   96 | ignore nested `typechain-types/`                     | no                          |
+| `.gitignore`                                                            |   97 | ignore nested `typechain/`                           | no                          |
+| `.prettierignore`                                                       |   73 | ignore the nested directory                          | no                          |
+| `FINAL_STATUS_REPORT.md`                                                |  116 | historical nested `README.md` status row             | no                          |
+| `FINAL_STATUS_REPORT.md`                                                |  132 | historical tree listing of a 43-contract sub-project | no                          |
+| `SEPOLIA_REHEARSAL_EVIDENCE_REPORT.md`                                  |   62 | historical nested contract count                     | no                          |
+| `SEPOLIA_REHEARSAL_EVIDENCE_REPORT.md`                                  |  166 | historical tree listing of a 43-contract sub-project | no                          |
+| `docs/OPERATIONAL_ACTIONS_REQUIRED.md`                                  |   41 | states that physical deletion remains gated          | no                          |
+| `docs/sentinel-duplicate-tree-inventory.md`                             |    — | this inventory                                       | no                          |
+| `legacy_scripts/004_DeploySentinel.s.sol`                               |   10 | import nested `SentinelCoreLoop.sol`                 | yes, already broken         |
+| `legacy_scripts/004_DeploySentinel.s.sol`                               |   36 | import nested `SentinelChainlinkKeeper.sol`          | yes, already broken         |
+| `legacy_scripts/chainlink/003_SentinelChainlinkKeeper.s.sol`            |    5 | historical-only comment                              | no                          |
+| `legacy_scripts/chainlink/003_SentinelChainlinkKeeper.s.sol`            |    9 | import nested `SentinelChainlinkKeeper.sol`          | yes, already broken         |
+| `legacy_scripts/chainlink/003_SentinelChainlinkKeeper.s.sol`            |   10 | import nested `SentinelCore.sol`                     | yes, already broken         |
+| `legacy_scripts/chainlink/202_SentinelChainlinkKeeperHealthCheck.s.sol` |    5 | historical-only comment                              | no                          |
+| `legacy_scripts/chainlink/202_SentinelChainlinkKeeperHealthCheck.s.sol` |    9 | import nested `SentinelChainlinkKeeper.sol`          | yes, already broken         |
+| `package.json`                                                          |   61 | fail-closed `codegen` error string                   | no                          |
+| `package.json`                                                          |   62 | fail-closed `build` error string                     | no                          |
+| `release-evidence/sentinel-mainnet/redeployment-closure.json`           |   23 | required evidence path for the retirement marker     | yes                         |
+| `release-evidence/sentinel-sepolia-rehearsal/redeployment-closure.json` |   23 | required evidence path for the retirement marker     | yes                         |
+| `scripts/validate-canonical-release-scope.mjs`                          |    5 | retired-tree prefix constant                         | yes                         |
+| `scripts/validate-canonical-release-scope.mjs`                          |    6 | required retirement-marker path                      | yes                         |
+| `scripts/validate-sentinel-redeployment-closure.mjs`                    |   26 | required evidence path for the retirement marker     | yes                         |
+| `tsconfig.json`                                                         |   43 | exclude the nested directory                         | no                          |
 
 ### Active gates that still require the nested path
 
@@ -142,7 +196,7 @@ Search command: `git grep -n 'sentinel-l3-v1.0' HEAD`.
 | `release-evidence/sentinel-mainnet/redeployment-closure.json`           | lists the marker in `requiredEvidenceFiles`                                                          | closure evidence incomplete              |
 | `release-evidence/sentinel-sepolia-rehearsal/redeployment-closure.json` | lists the marker in `requiredEvidenceFiles`                                                          | same requirement on the rehearsal copy   |
 
-The dedicated workflow `.github/workflows/canonical-release-scope.yml` is no longer present. Its check was consolidated into `.github/workflows/ci.yml` by `#405`. The validator allowlist still names the removed workflow path.
+The dedicated workflow `.github/workflows/canonical-release-scope.yml` is no longer present. Its check was consolidated into `.github/workflows/ci.yml`. The validator allowlist still names the removed workflow path.
 
 ### Broken historical imports
 
@@ -152,26 +206,15 @@ These files still import nested contracts that are already absent from current `
 - `legacy_scripts/chainlink/003_SentinelChainlinkKeeper.s.sol` imports nested `SentinelChainlinkKeeper.sol` and nested `SentinelCore.sol`
 - `legacy_scripts/chainlink/202_SentinelChainlinkKeeperHealthCheck.s.sol` imports nested `SentinelChainlinkKeeper.sol`
 
-Foundry `script` is `script/`, and Hardhat/root compile paths use `contracts/`. The chainlink legacy files are labeled `HISTORICAL ONLY`. `legacy_scripts/004_DeploySentinel.s.sol` still mixes root imports with nested imports and has no historical-only header. Canonical replacements already exist at `contracts/SentinelCoreLoop.sol`, `contracts/SentinelChainlinkKeeper.sol`, and `contracts/SentinelCore.sol`.
+Foundry `script` is `script/`, and Hardhat/root compile paths use `contracts/`. No current workflow references `legacy_scripts/`. The chainlink legacy files are labeled `HISTORICAL ONLY`. `legacy_scripts/004_DeploySentinel.s.sol` still mixes root imports with nested imports and has no historical-only header. Canonical replacements already exist at `contracts/SentinelCoreLoop.sol`, `contracts/SentinelChainlinkKeeper.sol`, and `contracts/SentinelCore.sol`.
 
-### Non-blocking remaining mentions
+## Retirement checklist for a follow-up deletion PR
 
-- `package.json`: fail-closed `codegen` and `build` error strings
-- `tsconfig.json`: exclude entry
-- `.prettierignore`: ignore entry
-- `.gitignore`: ignore entries for nested `artifacts/`, `cache/`, and TypeChain outputs
-- `docs/OPERATIONAL_ACTIONS_REQUIRED.md`: states that physical deletion remains gated
-- `FINAL_STATUS_REPORT.md` and `SEPOLIA_REHEARSAL_EVIDENCE_REPORT.md`: historical descriptions of a 43-contract nested sub-project
-
-No current `.github/workflows/*.yml` file contains the string `sentinel-l3-v1.0`. No `site/` file contains it. `dashboard/` contains no match.
-
-## Recommended retirement sequence for human approval
-
-Physical deletion of the remaining stub is still gated. The nested sources are already gone; the remaining work is reference cleanup, then stub removal.
+Physical deletion of the remaining stub is still gated. Nested sources are already gone; the remaining work is reference cleanup, then stub removal. Issue `#203` stays open until that deletion is separately approved.
 
 ### Review first
 
-1. Confirm this inventory against `main` and decide whether any unique historical nested file must be copied into `docs/archive/` before the stub is removed. Git history already retains `397f304`. Candidates for an explicit archive decision are `scripts/test_supabase_sync.py`, `contracts/chainlink/AutomationCompatibleInterface.sol`, and the nested pnpm files.
+1. Confirm this inventory against current `main` and decide whether any unique historical nested file must be copied into `docs/archive/` before the stub is removed. Git history already retains `397f304`. Candidates for an explicit archive decision are `scripts/test_supabase_sync.py`, `contracts/chainlink/AutomationCompatibleInterface.sol`, and the nested pnpm files.
 2. Repair or archive `legacy_scripts/` imports so they stop pointing at deleted nested contracts. Prefer retargeting to root `contracts/` only if those historical scripts must remain executable; otherwise mark them archive-only.
 3. Move the retirement marker to a canonical docs path, or keep an equivalent required evidence record, then update:
    - `scripts/validate-canonical-release-scope.mjs`
