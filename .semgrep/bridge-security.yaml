@@ -2,7 +2,7 @@ rules:
   - id: aetheron-hardcoded-private-key
     languages: [javascript, typescript, python, solidity]
     severity: ERROR
-    message: Possible hardcoded private key or secret. Use environment variables or a secrets manager instead o f committing key material.
+    message: Possible hardcoded private key or secret material
     patterns:
       - pattern-either:
           - pattern: |
@@ -86,7 +86,7 @@ rules:
   - id: aetheron-unchecked-external-call
     languages: [solidity]
     severity: WARNING
-    message: External call result is not checked. A failing call could leave bridge state inconsistent.
+    message: External call without checking return value — potential silent failure in bridge path
     patterns:
       - pattern: $ADDR.call($DATA);
       - pattern-not-inside: |
@@ -95,21 +95,21 @@ rules:
           require($ADDR.call($DATA));
     metadata:
       category: security
-      cwe: "CWE-252: Unchecked Return Value"
+      cwe: "CWE-252"
 
   - id: aetheron-tx-origin-auth
     languages: [solidity]
     severity: ERROR
-    message: Authorization based on tx.origin is unsafe. Use msg.sender or role checks.
+    message: Authorization via tx.origin is unsafe (phishing / intermediate contract risk)
     pattern: tx.origin == $X
     metadata:
       category: security
-      cwe: "CWE-284: Improper Access Control"
+      cwe: "CWE-284"
 
-  - id: aetheron-unrestricted-delegatecall
+  - id: aetheron-delegatecall-untrusted
     languages: [solidity]
     severity: ERROR
-    message: delegatecall to an unrestricted target can compromise contract storage.
+    message: delegatecall to potentially untrusted target
     patterns:
       - pattern: $T.delegatecall($D)
       - pattern-not-inside: |
@@ -118,12 +118,12 @@ rules:
           $T.delegatecall($D)
     metadata:
       category: security
-      cwe: "CWE-829: Inclusion of Functionality from Untrusted Control Sphere"
+      cwe: "CWE-829"
 
   - id: aetheron-missing-access-control-hint
     languages: [solidity]
     severity: INFO
-    message: State-changing public function has no obvious access-control modifier. Review manually.
+    message: State-changing function may lack access control modifier (review onlyOwner/roles)
     patterns:
       - pattern: |
           function $F(...) public {
@@ -143,4 +143,4 @@ rules:
           }
     metadata:
       category: security
-      cwe: "CWE-284: Improper Access Control"
+      confidence: LOW
