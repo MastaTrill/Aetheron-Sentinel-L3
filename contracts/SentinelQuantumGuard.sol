@@ -45,7 +45,7 @@ contract SentinelQuantumGuard is Ownable, ReentrancyGuard, Pausable {
     // Security metrics
     uint256 public systemSecurityScore;
     uint256 public totalValidatedTransactions;
-    uint256 public falsePositiveRate;
+    uint256 public falsePositiveRate = 0;
 
     // Emergency security levels
     enum SecurityLevel {

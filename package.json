@@ -92,6 +92,7 @@
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@uniswap/v4-core": "^1.0.2",
+    "express-rate-limit": "^8.7.6",
     "fp-ts": "^2.16.11",
     "io-ts": "^2.2.22",
     "next": "16.5.1",

@@ -5,12 +5,15 @@ import '@openzeppelin/contracts/token/ERC20/ERC20.sol';
 import '@openzeppelin/contracts/token/ERC721/ERC721.sol';
 import '@openzeppelin/contracts/access/Ownable.sol';
 import '@openzeppelin/contracts/utils/ReentrancyGuard.sol';
+import '@openzeppelin/contracts/token/ERC20/IERC20.sol';
+import '@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol';
 
 /**
  * @title SentinelSecurityTokenization
  * @notice Security Tokenization Platform - Tokenize audit reports, compliance certificates, and security assets
  */
 contract SentinelSecurityTokenization is Ownable, ReentrancyGuard {
+    using SafeERC20 for IERC20;
   // Security Asset types
   enum AssetType {
     AUDIT_REPORT,
@@ -156,7 +159,7 @@ contract SentinelSecurityTokenization is Ownable, ReentrancyGuard {
     require(token.expiryDate > block.timestamp, 'Token expired');
 
     // Transfer ERC20 tokens
-    require(SecurityERC20(tokenAddress).transferFrom(msg.sender, to, amount), 'Transfer failed');
+        IERC20(tokenAddress).safeTransferFrom(msg.sender, to, amount);
 
     emit TokenTransferred(tokenAddress, msg.sender, to, amount);
   }
