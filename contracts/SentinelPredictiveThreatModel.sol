@@ -147,7 +147,7 @@ contract SentinelPredictiveThreatModel is Ownable, ReentrancyGuard {
                 entity,
                 anomalyScore,
                 string(
-                    abi.encode(
+                    abi.encodePacked(
                         "Anomalous ",
                         activityType,
                         " activity detected"
