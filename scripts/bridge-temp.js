@@ -3,9 +3,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 async function main() {
-  const privateKey =
-    process.env.DEPLOYER_PRIVATE_KEY ||
-    '7aa0c27e2e2545d62e29f69612f6d2fa1a06fe9e9ad448dba69af4075f4aeb34';
+  const privateKey = process.env.DEPLOYER_PRIVATE_KEY;
+  if (!privateKey) {
+    throw new Error("DEPLOYER_PRIVATE_KEY environment variable is required");
+  }
   const provider = new ethers.JsonRpcProvider('https://ethereum-sepolia-rpc.publicnode.com');
   const wallet = new ethers.Wallet(privateKey, provider);
 
