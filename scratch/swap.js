@@ -4,7 +4,10 @@ import fetch from 'node-fetch'; // or use native fetch if Node.js 18+
 
 dotenv.config();
 
-const API_KEY = process.env.UNISWAP_API_KEY || 'xadAqb0VcTfh_aQzBDlFUP7DPIfkRFYF5IU3YeVs1Dg';
+const API_KEY = process.env.UNISWAP_API_KEY;
+if (!API_KEY) {
+  throw new Error('UNISWAP_API_KEY environment variable is required');
+}
 const BASE_URL = 'https://trade-api.gateway.uniswap.org/v1';
 
 async function main() {
