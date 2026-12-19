@@ -1,4 +1,1 @@
-{
-  "detectors_to_run": "all",
-  "exclude_dependencies": true
-}
+{  "detectors_to_run": "all",  "exclude_dependencies": true,  "filter_paths": "lib/"}

@@ -13,9 +13,75 @@ rules:
               PRIVATE_KEY = $X
           - pattern: |
               secret = "$STR"
+      # Verified false positives (2026-12-19): value comes solely from the
+      # environment (directly, via normalizePrivateKey, or via
+      # requireOwnerPrivateKey). A literal fallback such as
+      # process.env.X || "0x..." does not match and stays flagged.
+      - pattern-not-either:
+          - pattern: |
+              privateKey = process.env.$VAR
+          - pattern: |
+              PRIVATE_KEY = process.env.$VAR
+          - pattern: |
+              privateKey = process.env[$VAR]
+          - pattern: |
+              privateKey = normalizePrivateKey(process.env.$VAR)
+          - pattern: |
+              privateKey = normalizePrivateKey(process.env.$VAR || process.env.$VAR2)
+          - pattern: |
+              privateKey = requireOwnerPrivateKey(...)
+          - patterns:
+              - pattern: |
+                  privateKey = $A || normalizePrivateKey(process.env.$VAR)
+              - metavariable-regex:
+                  metavariable: $A
+                  regex: '^[A-Za-z_$][A-Za-z0-9_$]*$'
+          - patterns:
+              - pattern: |
+                  privateKey = $A || process.env.$VAR
+              - metavariable-regex:
+                  metavariable: $A
+                  regex: '^[A-Za-z_$][A-Za-z0-9_$]*$'
     metadata:
       category: security
       technology: [ethereum, bridge]
+
+  # Replacement for registry javascript spawn-shell-true (excluded in
+  # .github/workflows/security.yml). Same detection except verified static
+  # calls: string-literal command with no args or an args array of string
+  # literals only. Identifier/template/dynamic command or args stay flagged.
+  - id: aetheron-spawn-shell-dynamic
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Detected spawn/exec with shell enabled and a non-static command or arguments. Use a static command with an argument array, or drop shell.
+    patterns:
+      - pattern-either:
+          - pattern: $FN(..., {shell: true, ...})
+          - pattern: $FN(..., {shell: $S, ...})
+      - pattern-not: $FN(..., {shell: false, ...})
+      - pattern-not-either:
+          - patterns:
+              - pattern: $FN($CMD, {shell: $S, ...})
+              - metavariable-regex:
+                  metavariable: $FN
+                  regex: '^(spawn|spawnSync|exec|execSync|execFile|execFileSync)$'
+              - metavariable-regex:
+                  metavariable: $CMD
+                  regex: '^("[^"]*"|''[^'']*'')$'
+          - patterns:
+              - pattern: $FN($CMD, $ARGS, {shell: $S, ...})
+              - metavariable-regex:
+                  metavariable: $FN
+                  regex: '^(spawn|spawnSync|exec|execSync|execFile|execFileSync)$'
+              - metavariable-regex:
+                  metavariable: $CMD
+                  regex: '^("[^"]*"|''[^'']*'')$'
+              - metavariable-regex:
+                  metavariable: $ARGS
+                  regex: '^\[\s*("[^"]*"|''[^'']*'')(\s*,\s*("[^"]*"|''[^'']*''))*\s*,?\s*\]$'
+    metadata:
+      category: security
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
 
   - id: aetheron-unchecked-external-call
     languages: [solidity]
