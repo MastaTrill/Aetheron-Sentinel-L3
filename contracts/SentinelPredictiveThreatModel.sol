@@ -147,7 +147,7 @@ contract SentinelPredictiveThreatModel is Ownable, ReentrancyGuard {
                 entity,
                 anomalyScore,
                 string(
-                    abi.encodePacked(
+                    abi.encode(
                         "Anomalous ",
                         activityType,
                         " activity detected"
@@ -253,7 +253,7 @@ contract SentinelPredictiveThreatModel is Ownable, ReentrancyGuard {
         require(bytes(description).length > 0, "Empty description");
 
         bytes32 patternId = keccak256(
-            abi.encodePacked(description, severity, category, block.timestamp)
+            abi.encode(description, severity, category, block.timestamp)
         );
 
         require(!threatPatterns[patternId].active, "Pattern already exists");
@@ -463,8 +463,8 @@ contract SentinelPredictiveThreatModel is Ownable, ReentrancyGuard {
 
         // Activity-specific anomaly checks
         if (
-            keccak256(abi.encodePacked(activityType)) ==
-            keccak256(abi.encodePacked("large_transfer"))
+            keccak256(abi.encode(activityType)) ==
+            keccak256(abi.encode("large_transfer"))
         ) {
             if (behavioralData[0] > 100000 ether) {
                 // Large transfer amount
@@ -635,7 +635,7 @@ contract SentinelPredictiveThreatModel is Ownable, ReentrancyGuard {
         uint256 intensity
     ) internal returns (bytes32) {
         bytes32 patternId = keccak256(
-            abi.encodePacked(
+            abi.encode(
                 "predicted_",
                 patternType,
                 block.timestamp,

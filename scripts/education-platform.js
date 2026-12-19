@@ -6,7 +6,7 @@
  */
 
 const express = require('express');
-const { createRateLimiter } = require('./rate-limit.cjs');
+const rateLimit = require('express-rate-limit');
 const fs = require('fs');
 const path = require('path');
 

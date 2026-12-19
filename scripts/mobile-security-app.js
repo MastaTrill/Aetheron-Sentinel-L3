@@ -6,7 +6,13 @@
  */
 
 const express = require('express');
-const { createRateLimiter } = require('./rate-limit.cjs');
+const rateLimit = require('express-rate-limit');
+const authRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
 const WebSocket = require('ws');
 const jwt = require('jsonwebtoken');
 
@@ -42,7 +48,7 @@ class SentinelMobileApp {
 
   setupRoutes() {
     // User registration/login
-    this.app.post('/api/auth/login', (req, res) => {
+    this.app.post('/api/auth/login', authRateLimiter, (req, res) => {
       const { walletAddress, signature } = req.body;
 
       // Verify signature (simplified)

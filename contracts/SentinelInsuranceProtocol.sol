@@ -295,15 +295,15 @@ contract SentinelInsuranceProtocol is Ownable, ReentrancyGuard {
         policy.status = PolicyStatus.EXPIRED;
       }
 
-      // Interaction occurs last and is additionally protected by nonReentrant.
-      (bool payOk, ) = payable(claim.claimant).call{ value: claim.claimAmount }('');
-      require(payOk, 'Claim payout failed');
+        // Effects and event precede the interaction; nonReentrant also guards re-entry.
+        emit ClaimProcessed(claimId, claim.status, claim.claimAmount);
+        (bool payOk, ) = payable(claim.claimant).call{ value: claim.claimAmount }("");
+        require(payOk, "Claim payout failed");
     } else {
-      claim.status = ClaimStatus.REJECTED;
-      claim.processingTime = block.timestamp;
+        claim.status = ClaimStatus.REJECTED;
+        claim.processingTime = block.timestamp;
+        emit ClaimProcessed(claimId, claim.status, 0);
     }
-
-    emit ClaimProcessed(claimId, claim.status, approve ? claim.claimAmount : 0);
   }
 
   /**

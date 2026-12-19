@@ -53,7 +53,7 @@ contract SentinelYieldMaximizer is Ownable, ReentrancyGuard, Pausable {
 
     // Performance tracking
     uint256 public totalValueLocked;
-    uint256 public totalYieldGenerated;
+    uint256 public totalYieldGenerated = 0;
     uint256 public averageAPY;
     uint256 public strategyCount;
 
@@ -338,15 +338,11 @@ contract SentinelYieldMaximizer is Ownable, ReentrancyGuard, Pausable {
         // Volatility adjustment
         uint256 volatilityAdjustment = volatilityIndex < 50 ? 120 : 80;
 
-        // APY performance multiplier
-        uint256 apyMultiplier = predictedAPY / 300; // Base 3% APY
-
-        // Calculate optimal allocation
-        uint256 optimal = strategy.allocation
-            * riskAdjustment
-            * volatilityAdjustment
-            * apyMultiplier
-            / 1000000; // Normalize
+        // Multiply before dividing to avoid truncating the APY factor.
+        uint256 optimal = (strategy.allocation *
+            riskAdjustment *
+            volatilityAdjustment *
+            predictedAPY) / (300 * 1000000);
 
         // Cap at reasonable bounds
         return optimal > BASIS_POINTS ? BASIS_POINTS : optimal;

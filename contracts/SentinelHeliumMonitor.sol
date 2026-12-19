@@ -46,7 +46,7 @@ contract SentinelHeliumMonitor is Ownable {
   event NetworkHealthUpdate(uint256 totalDevices, uint256 activeDevices, uint256 uptime);
   event ReporterAuthorizationUpdated(address indexed reporter, bool authorized);
 
-  constructor() Ownable(msg.sender) {}
+    constructor() Ownable(msg.sender) { authorizedReporters[msg.sender] = true; }
 
   /**
    * @notice Register IoT device with Helium network
