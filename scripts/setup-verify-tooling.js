@@ -28,12 +28,10 @@ async function main() {
   if (process.platform === 'win32') {
     await execFileAsync('cmd.exe', ['/d', '/s', '/c', 'npm', 'install', '--prefix', verifyDir], {
       cwd: root,
-      env: process.env,
     });
   } else {
     await execFileAsync('npm', ['install', '--prefix', verifyDir], {
       cwd: root,
-      env: process.env,
     });
   }
 
