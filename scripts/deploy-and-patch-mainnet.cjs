@@ -1,7 +1,7 @@
 // scripts/deploy-and-patch-mainnet.cjs
 // Usage: node scripts/deploy-and-patch-mainnet.cjs
 
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -9,6 +9,8 @@ const path = require('path');
 const DEPLOY_SCRIPT = path.join(__dirname, 'deploy.cjs');
 const networkArgIndex = process.argv.indexOf('--network');
 const NETWORK = networkArgIndex >= 0 && process.argv[networkArgIndex + 1] ? process.argv[networkArgIndex + 1] : 'mainnet';
+const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 const SUMMARY_MD = path.join(__dirname, '../DEPLOYMENT_COMPLETE_SUMMARY_MAINNET.md');
 const OWNERSHIP_MD = path.join(__dirname, '../DEPLOYMENT_OWNERSHIP_CHECKLIST_MAINNET.md');
 const ENV_FILE = path.join(__dirname, '../.env.mainnet');
@@ -19,27 +21,13 @@ function runPreflight() {
   }
 
   console.log('Running mainnet preflight before deployment...');
-  execSync('npm run mainnet:preflight', {
-    encoding: 'utf-8',
-    stdio: 'inherit',
-    env: {
-      ...process.env,
-      NODE_ENV: 'production',
-    },
-  });
+  execFileSync(npmCmd, ['run', 'mainnet:preflight'], { stdio: 'inherit', env: { ...process.env, NODE_ENV: process.env.NODE_ENV || 'production' } });
 }
 
 function runDeployScript() {
   console.log(`Running deploy.cjs for ${NETWORK} using Hardhat CLI...`);
   // Use Hardhat CLI to ensure correct network and env
-  const output = execSync(`npx hardhat run ${DEPLOY_SCRIPT} --network ${NETWORK}`, {
-    encoding: 'utf-8',
-    stdio: 'pipe',
-    env: {
-      ...process.env,
-      NODE_ENV: 'production',
-    },
-  });
+  const output = execFileSync(npxCmd, ['hardhat', 'run', DEPLOY_SCRIPT, '--network', NETWORK], { stdio: 'inherit', env: { ...process.env, NODE_ENV: process.env.NODE_ENV || 'production' } });
   return output;
 }
 

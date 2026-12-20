@@ -1,7 +1,7 @@
 // scripts/deploy-and-patch-mainnet.cjs
 // Usage: node scripts/deploy-and-patch-mainnet.js
 
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -18,9 +18,7 @@ const ENV_FILE = path.join(__dirname, '../.env.mainnet');
 
 function runDeployScript() {
   console.log(`Running deploy.cjs for ${NETWORK}...`);
-  const output = execSync(`node ${DEPLOY_SCRIPT} --network ${NETWORK}`, {
-    encoding: 'utf-8',
-  });
+  const output = execFileSync(process.execPath, [DEPLOY_SCRIPT, '--network', NETWORK], { encoding: 'utf-8' });
   return output;
 }
 
