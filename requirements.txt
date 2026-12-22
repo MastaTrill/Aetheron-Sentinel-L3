@@ -308,7 +308,7 @@ toolz==1.2.0
 torch==2.15.0+cpu
 torchvision==0.29.2+cpu
 tornado==6.6.2
-tqdm==4.70.1
+tqdm==4.70.2
 traitlets==5.16.1
 transformers==5.27.1
 twilio==9.14.0
