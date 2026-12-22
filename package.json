@@ -177,7 +177,8 @@
     },
     "miniflare": {
       "zod": "3.23.8"
-    }
+    },
+    "plist": "5.2.2"
   },
   "type": "module"
 }
