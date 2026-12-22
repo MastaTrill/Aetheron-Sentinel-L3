@@ -21,7 +21,7 @@ Authlib==1.9.11
 av==19.1.0
 azure-functions==1.26.0
 babel==2.19.0
-backrefs==8.3.1
+backrefs==8.3.2
 bandit==1.9.4
 bcrypt==5.1.0
 beautifulsoup4==4.15.0
