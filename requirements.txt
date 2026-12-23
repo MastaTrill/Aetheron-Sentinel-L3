@@ -300,7 +300,7 @@ tenacity==9.2.1
 terminado==0.19.0
 threadpoolctl==3.8.0
 tinycss2==1.5.1
-tokenizers==0.23.3
+tokenizers==1.0.0
 tomli==2.5.0
 tomli_w==1.2.0
 tomlkit==0.15.3
