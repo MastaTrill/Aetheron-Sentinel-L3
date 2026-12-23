@@ -162,7 +162,10 @@ jobs:
   validate:
     name: Solidity (build · test · gas)
     needs: safety
-    if: needs.safety.outputs.code_changed == 'true'
+    # Required check: GitHub treats a skipped required job as passed. Always
+    # run so workflow-only PRs still execute the JS audit, and so this check
+    # still reports if Repository safety fails, is skipped, or is cancelled.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
