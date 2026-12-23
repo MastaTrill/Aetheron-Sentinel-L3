@@ -53,7 +53,7 @@ jobs:
         run: node scripts/verify-bridge-relayers.cjs | tee logs/verification/ci/verify-bridge-relayers.log
       - name: Upload Sepolia verification logs
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sepolia-verification-logs-${{ github.run_id }}
           path: logs/verification/ci/*.log
@@ -110,7 +110,7 @@ jobs:
         run: node scripts/verify-bridge-relayers.cjs | tee logs/verification/ci/verify-bridge-relayers-mainnet.log
       - name: Upload mainnet verification logs
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mainnet-verification-logs-${{ github.run_id }}
           path: logs/verification/ci/*mainnet.log
