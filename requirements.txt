@@ -101,7 +101,7 @@ graphene==3.4.3
 graphql-core==3.3.2
 graphql-relay==3.2.0
 greenlet==3.5.6
-grpcio==1.86.0
+grpcio==1.86.1
 grpcio-status==1.86.1
 gunicorn==27.0.1
 h11==0.16.0
