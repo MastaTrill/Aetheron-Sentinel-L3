@@ -100,7 +100,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0",
+    "@capacitor/cli": "^9.2.1",
     "@eslint/js": "^10.0.1",
     "@nomicfoundation/hardhat-ethers": "4.2.3",
     "@nomicfoundation/hardhat-ethers-chai-matchers": "3.0.14",
