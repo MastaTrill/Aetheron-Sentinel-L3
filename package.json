@@ -88,7 +88,7 @@
     "@apollo/client": "^4.3.11",
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
-    "@capacitor/ios": "^9.2.0",
+    "@capacitor/ios": "^9.2.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@uniswap/v4-core": "^1.0.2",
